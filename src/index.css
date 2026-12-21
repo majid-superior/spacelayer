@@ -1,1 +1,99 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, .dark-theme, .dark-theme *));
+
+@theme {
+  /* Semantic colors backed by CSS variables */
+  --color-brand-primary: var(--sl-primary);
+  --color-brand-primary-hover: var(--sl-primary-hover);
+  --color-brand-secondary: var(--sl-secondary);
+  --color-brand-accent: var(--sl-accent);
+
+  --color-canvas: var(--sl-bg-canvas);
+  --color-surface: var(--sl-bg-surface);
+  --color-elevated: var(--sl-bg-elevated);
+  --color-border-subtle: var(--sl-border-subtle);
+
+  --color-ink-primary: var(--sl-text-primary);
+  --color-ink-secondary: var(--sl-text-secondary);
+  --color-ink-muted: var(--sl-text-muted);
+
+  --color-status-success: var(--sl-success);
+  --color-status-warning: var(--sl-warning);
+  --color-status-danger: var(--sl-danger);
+
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display:
+    "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Layout */
+  --spacing-unit: 0.25rem;
+  --spacing-header: 4rem;
+  --spacing-section: 5rem;
+  --spacing-card: 1.5rem;
+  --container-max: 80rem;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+
+  /* Z-index */
+  --z-sticky: 30;
+  --z-overlay: 40;
+  --z-hud: 50;
+}
+
+:root {
+  --sl-primary: #0891b2;
+  --sl-primary-hover: #0e7490;
+  --sl-secondary: #1d4ed8;
+  --sl-accent: #4f46e5;
+  --sl-bg-canvas: #f8fafc;
+  --sl-bg-surface: #ffffff;
+  --sl-bg-elevated: #f1f5f9;
+  --sl-border-subtle: #e2e8f0;
+  --sl-text-primary: #0f172a;
+  --sl-text-secondary: #475569;
+  --sl-text-muted: #64748b;
+  --sl-success: #059669;
+  --sl-warning: #d97706;
+  --sl-danger: #dc2626;
+  --sl-glow-primary: 0 10px 25px -5px rgba(8, 145, 178, 0.18);
+}
+
+:root.dark {
+  --sl-primary: #06b6d4;
+  --sl-primary-hover: #22d3ee;
+  --sl-secondary: #2563eb;
+  --sl-accent: #818cf8;
+  --sl-bg-canvas: #020617;
+  --sl-bg-surface: #0f172a;
+  --sl-bg-elevated: #1e293b;
+  --sl-border-subtle: #1e293b;
+  --sl-text-primary: #f1f5f9;
+  --sl-text-secondary: #94a3b8;
+  --sl-text-muted: #64748b;
+  --sl-success: #10b981;
+  --sl-warning: #f59e0b;
+  --sl-danger: #ef4444;
+  --sl-glow-primary: 0 10px 25px -5px rgba(6, 182, 212, 0.25);
+}
+
+@layer utilities {
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+}
