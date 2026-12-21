@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.*
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+*.local
+
+# Netlify & hosting caches
+.netlify/
+
+# Environment variables & secrets (keep .env.example if used)
+.env
+.env.*
+!.env.example
+!.env.test.example
+
+# Logs & diagnostics
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# TypeScript & bundler caches
+*.tsbuildinfo
+.vite/
+.cache/
+.eslintcache
+
+# Testing & coverage
+coverage/
+*.lcov
+playwright-report/
+test-results/
+
+# 3D / media scratch files (uncomment if you store heavy local assets outside public/)
+# *.blend
+# *.blend1
+# *.fbx
+# *.hip
+# *.psd
+# *.raw
+
+# Editor & IDE files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS metadata
+.DS_Store
+Thumbs.db
