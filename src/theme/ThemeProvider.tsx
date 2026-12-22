@@ -1,7 +1,5 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
@@ -9,22 +7,11 @@ import {
 } from "react";
 import {
   themePalettes,
-  themeTokens,
   type ThemeMode,
-  type ThemePalette,
 } from "./tokens";
+import { ThemeContext, type ThemeContextValue } from "./ThemeContext";
 
 const STORAGE_KEY = "spacelayer-theme";
-
-interface ThemeContextValue {
-  theme: ThemeMode;
-  isDark: boolean;
-  palette: ThemePalette;
-  setTheme: (mode: ThemeMode) => void;
-  toggleTheme: () => void;
-}
-
-const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function getInitialTheme(): ThemeMode {
   if (typeof window === "undefined") return "dark";
@@ -76,12 +63,3 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function useTheme() {
-  const ctx = useContext(ThemeContext);
-  if (!ctx) {
-    throw new Error("useTheme must be used within a ThemeProvider");
-  }
-  return ctx;
-}
-
-export { themeTokens };

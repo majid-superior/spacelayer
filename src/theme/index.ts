@@ -5,7 +5,8 @@ export {
   type ThemePalette,
   type ThemeTokens,
 } from "./tokens";
-export { ThemeProvider, useTheme } from "./ThemeProvider";
+export { ThemeProvider } from "./ThemeProvider";
+export { useTheme } from "./useTheme";
 
 export function cssVar(name: string): string {
   return `var(--${name})`;

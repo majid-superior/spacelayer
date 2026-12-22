@@ -1,17 +1,17 @@
 import logo from "../assets/logo.png";
+import { Link } from "react-router-dom";
 import { Navbar } from "./Navbar";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface HeaderProps {
   brandName?: string;
-  onLaunchApp?: () => void;
 }
 
-export function Header({ brandName = "SpaceLayer", onLaunchApp }: HeaderProps) {
+export function Header({ brandName = "SpaceLayer" }: HeaderProps) {
   return (
     <header className="h-(--spacing-header) sticky top-0 z-(--z-hud) border-b border-border-subtle bg-canvas/85 backdrop-blur-md">
       <div className="max-w-(--container-max) mx-auto px-(--spacing-card) h-full flex items-center justify-between gap-4">
-        <a href="#" className="flex items-center gap-3 shrink-0">
+        <Link to="/" className="flex items-center gap-3 shrink-0">
           <img
             src={logo}
             alt={`${brandName} Logo`}
@@ -20,11 +20,11 @@ export function Header({ brandName = "SpaceLayer", onLaunchApp }: HeaderProps) {
           <span className="font-display text-xl font-bold tracking-tight text-brand-primary">
             {brandName}
           </span>
-        </a>
+        </Link>
 
         <div className="flex items-center gap-2.5">
+          <Navbar />
           <ThemeToggle />
-          <Navbar onLaunchApp={onLaunchApp} />
         </div>
       </div>
     </header>
